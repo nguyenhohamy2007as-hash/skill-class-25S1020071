@@ -77,3 +77,23 @@ def dang_ky(ma_lop, ma_sv):
 
     thong_tin_lop["ds_sv"].append(ma_sv)
     return True
+def xem_lop():
+    tong_hoc_phi = 0
+    for item in lop:
+        so_sv_da_dang_ky = len(item["ds_sv"])
+        tong_hoc_phi += so_sv_da_dang_ky * HOC_PHI
+
+    return tong_hoc_phi
+
+def xem_lop():
+    tong_hoc_phi = 0
+    for item in lop:
+        so_sv_da_dang_ky = len(item["ds_sv"])
+        tong_hoc_phi += so_sv_da_dang_ky * HOC_PHI
+        print(
+            f"{item['ma']} | {item['ten']} | "
+            f"Đã đăng ký: {so_sv_da_dang_ky}/{item['si_so']}"
+        )
+
+    return tong_hoc_phi
+
