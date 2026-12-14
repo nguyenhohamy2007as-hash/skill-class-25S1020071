@@ -77,3 +77,10 @@ def dang_ky(ma_lop, ma_sv):
 
     thong_tin_lop["ds_sv"].append(ma_sv)
     return True
+def xem_lop():
+    tong_hoc_phi = 0
+    for item in lop:
+        so_sv_da_dang_ky = len(item["ds_sv"])
+        tong_hoc_phi += so_sv_da_dang_ky * HOC_PHI
+
+    return tong_hoc_phi
