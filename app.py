@@ -97,3 +97,40 @@ def xem_lop():
 
     return tong_hoc_phi
 
+def chuyen_lop(ma_sv, lop_cu, lop_moi):
+    class_cu = _tim_lop(lop_cu)
+    class_moi = _tim_lop(lop_moi)
+
+    if class_cu is None or class_moi is None:
+        return False
+
+    if ma_sv not in class_cu["ds_sv"]:
+        return False
+
+    if len(class_moi["ds_sv"]) >= class_moi["si_so"]:
+        return False
+
+    if ma_sv in class_moi["ds_sv"]:
+        return False
+
+    return True
+
+def chuyen_lop(ma_sv, lop_cu, lop_moi):
+    class_cu = _tim_lop(lop_cu)
+    class_moi = _tim_lop(lop_moi)
+
+    if class_cu is None or class_moi is None:
+        return False
+
+    if ma_sv not in class_cu["ds_sv"]:
+        return False
+
+    if len(class_moi["ds_sv"]) >= class_moi["si_so"]:
+        return False
+
+    if ma_sv in class_moi["ds_sv"]:
+        return False
+
+    class_cu["ds_sv"].remove(ma_sv)
+    class_moi["ds_sv"].append(ma_sv)
+    return True
