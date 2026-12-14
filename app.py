@@ -22,3 +22,43 @@ def chuyen_lop(ma_sv, lop_cu, lop_moi):
 
 if __name__ == "__main__":
     print("Đăng ký lớp kỹ năng")
+
+
+HOC_PHI = 20000
+
+lop = [
+    {"ma": "L01", "ten": "Kỹ năng thuyết trình", "si_so": 2, "ds_sv": []},
+    {"ma": "L02", "ten": "Tiếng Anh giao tiếp", "si_so": 3, "ds_sv": []},
+    {"ma": "L03", "ten": "Thiết kế đồ họa", "si_so": 2, "ds_sv": []},
+]
+
+
+def _tim_lop(ma_lop):
+    for item in lop:
+        if item["ma"] == ma_lop:
+            return item
+    return None
+
+
+def dang_ky(ma_lop, ma_sv):
+    thong_tin_lop = _tim_lop(ma_lop)
+    if thong_tin_lop is None:
+        return False
+
+    if len(thong_tin_lop["ds_sv"]) >= thong_tin_lop["si_so"]:
+        return False
+
+    if ma_sv in thong_tin_lop["ds_sv"]:
+        return False
+
+
+def xem_lop():
+    pass
+
+
+def chuyen_lop(ma_sv, lop_cu, lop_moi):
+    pass
+
+
+if __name__ == "__main__":
+    print("Đăng ký lớp kỹ năng")
